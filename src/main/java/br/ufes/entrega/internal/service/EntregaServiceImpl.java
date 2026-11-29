@@ -5,17 +5,28 @@ import br.ufes.entrega.EntregaService;
 import br.ufes.entrega.internal.dao.EntregaDAOImpl;
 import br.ufes.entrega.internal.dao.IEntregaDAO;
 import br.ufes.entrega.internal.model.Entrega;
+import br.ufes.pagamento.IPagamentoObserver;
+import br.ufes.pagamento.IPagamentoService;
+import br.ufes.pagamento.PagamentoAprovadoEvento;
+import br.ufes.pagamento.PagamentoRecusadoEvento;
+import br.ufes.pedido.PedidoDTO;
+import br.ufes.pedido.PedidoService;
+
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import org.springframework.stereotype.Service;
 
 @Service
-public class EntregaServiceImpl implements EntregaService {
+public class EntregaServiceImpl implements EntregaService, IPagamentoObserver {
 
     private final IEntregaDAO entregaDAO;
+    private final PedidoService pedidoService;
 
-    public EntregaServiceImpl() {
+    public EntregaServiceImpl(IPagamentoService pagamentoService, PedidoService pedidoService) {
         this.entregaDAO = new EntregaDAOImpl();
+        this.pedidoService = pedidoService;
+        pagamentoService.adicionarObservador(this);
     }
 
     @Override
@@ -54,7 +65,19 @@ public class EntregaServiceImpl implements EntregaService {
                 .orElseThrow(() -> new RuntimeException("Entrega não encontrada para o pedido: " + pedidoId));
         return converterParaDTO(entrega);
     }
-
+    
+    @Override
+    public void notificarAprovacao(PagamentoAprovadoEvento eventoAprovado){
+        Optional<PedidoDTO> pedido = pedidoService.buscarPorId(eventoAprovado.getPedidoId());
+        if(pedido.isEmpty()){
+            throw new RuntimeException("Pedido não encontrado com ID: " + eventoAprovado.getPedidoId());
+        }
+        criarEntrega(pedido.get().getId(), pedido.get().getEnderecoCliente());
+    }
+    
+    @Override
+    public void notificarRecusa(PagamentoRecusadoEvento eventoRecusado){}
+    
     @Override
     public List<EntregaDTO> listar() {
         List<EntregaDTO> listaDTO = new ArrayList<>();
