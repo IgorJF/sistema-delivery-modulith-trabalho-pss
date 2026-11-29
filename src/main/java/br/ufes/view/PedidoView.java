@@ -104,7 +104,7 @@ public class PedidoView extends javax.swing.JFrame {
         });
         jScrollPane1.setViewportView(tblPedidos);
 
-        getContentPane().add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 520, 763, 220));
+        getContentPane().add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 500, 763, 220));
 
         lblValorTotal.setText("Valor Total:");
         getContentPane().add(lblValorTotal, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 400, -1, -1));
@@ -119,16 +119,16 @@ public class PedidoView extends javax.swing.JFrame {
         getContentPane().add(cmbFormaPagamento, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 430, 640, -1));
 
         btnCriar.setText("Criar Pedido");
-        getContentPane().add(btnCriar, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 750, -1, -1));
+        getContentPane().add(btnCriar, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 730, -1, -1));
 
         btnRealizarPagamento.setText("Realizar Pagamento");
-        getContentPane().add(btnRealizarPagamento, new org.netbeans.lib.awtextra.AbsoluteConstraints(320, 750, -1, -1));
+        getContentPane().add(btnRealizarPagamento, new org.netbeans.lib.awtextra.AbsoluteConstraints(320, 730, -1, -1));
 
         btnCancelar.setText("Cancelar Pedido");
-        getContentPane().add(btnCancelar, new org.netbeans.lib.awtextra.AbsoluteConstraints(510, 750, -1, -1));
+        getContentPane().add(btnCancelar, new org.netbeans.lib.awtextra.AbsoluteConstraints(510, 730, -1, -1));
 
         btnLimpar.setText("Limpar");
-        getContentPane().add(btnLimpar, new org.netbeans.lib.awtextra.AbsoluteConstraints(700, 750, -1, -1));
+        getContentPane().add(btnLimpar, new org.netbeans.lib.awtextra.AbsoluteConstraints(700, 730, -1, -1));
 
         tblItens1.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -152,7 +152,7 @@ public class PedidoView extends javax.swing.JFrame {
 
         lblTituloTblPedidos.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         lblTituloTblPedidos.setText("Pedidos");
-        getContentPane().add(lblTituloTblPedidos, new org.netbeans.lib.awtextra.AbsoluteConstraints(330, 490, -1, -1));
+        getContentPane().add(lblTituloTblPedidos, new org.netbeans.lib.awtextra.AbsoluteConstraints(340, 470, -1, -1));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
