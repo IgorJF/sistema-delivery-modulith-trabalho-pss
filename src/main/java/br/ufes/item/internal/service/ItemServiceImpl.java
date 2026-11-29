@@ -3,7 +3,6 @@ package br.ufes.item.internal.service;
 import br.ufes.item.ItemDTO;
 import br.ufes.item.ItemService;
 import br.ufes.item.internal.dao.ItemDAO;
-import br.ufes.item.internal.dao.ItemDAOImpl;
 import br.ufes.item.internal.model.Item;
 import java.util.ArrayList;
 import java.util.List;
@@ -14,8 +13,8 @@ import org.springframework.stereotype.Service;
 public class ItemServiceImpl implements ItemService {
     private final ItemDAO itemDAO;
 
-    public ItemServiceImpl() {
-        this.itemDAO = new ItemDAOImpl();
+    public ItemServiceImpl(ItemDAO itemDAO) {
+        this.itemDAO = itemDAO;
     }
 
     @Override

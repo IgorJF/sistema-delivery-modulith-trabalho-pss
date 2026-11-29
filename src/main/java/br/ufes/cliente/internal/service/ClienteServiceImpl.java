@@ -3,7 +3,6 @@ package br.ufes.cliente.internal.service;
 
 import br.ufes.cliente.ClienteDTO;
 import br.ufes.cliente.ClienteService;
-import br.ufes.cliente.internal.dao.ClienteDAOImpl;
 import br.ufes.cliente.internal.dao.IClienteDAO;
 import br.ufes.cliente.internal.model.Cliente;
 import org.springframework.stereotype.Service;
@@ -18,8 +17,8 @@ public class ClienteServiceImpl implements ClienteService {
 
     private final IClienteDAO clienteDAO;
 
-    public ClienteServiceImpl() {
-        this.clienteDAO = new ClienteDAOImpl();
+    public ClienteServiceImpl(IClienteDAO clienteDAO) {
+        this.clienteDAO = clienteDAO;
     }
 
     @Override

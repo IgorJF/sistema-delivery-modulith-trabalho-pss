@@ -2,7 +2,6 @@ package br.ufes.entrega.internal.service;
 
 import br.ufes.entrega.EntregaDTO;
 import br.ufes.entrega.EntregaService;
-import br.ufes.entrega.internal.dao.EntregaDAOImpl;
 import br.ufes.entrega.internal.dao.IEntregaDAO;
 import br.ufes.entrega.internal.model.Entrega;
 import br.ufes.pagamento.IPagamentoObserver;
@@ -23,8 +22,8 @@ public class EntregaServiceImpl implements EntregaService, IPagamentoObserver {
     private final IEntregaDAO entregaDAO;
     private final PedidoService pedidoService;
 
-    public EntregaServiceImpl(IPagamentoService pagamentoService, PedidoService pedidoService) {
-        this.entregaDAO = new EntregaDAOImpl();
+    public EntregaServiceImpl(IEntregaDAO entregaDAO, IPagamentoService pagamentoService, PedidoService pedidoService) {
+        this.entregaDAO = entregaDAO;
         this.pedidoService = pedidoService;
         pagamentoService.adicionarObservador(this);
     }

@@ -6,7 +6,6 @@ import br.ufes.pagamento.PagamentoAprovadoEvento;
 import br.ufes.pagamento.PagamentoDTO;
 import br.ufes.pagamento.PagamentoRecusadoEvento;
 import br.ufes.pagamento.internal.dao.IPagamentoDAO;
-import br.ufes.pagamento.internal.dao.PagamentoDAOImpl;
 import br.ufes.pagamento.internal.model.Pagamento;
 import br.ufes.pagamento.internal.strategy.IEstrategiaPagamento;
 import br.ufes.pagamento.internal.strategy.PagamentoCartaoStrategy;
@@ -25,8 +24,8 @@ public class PagamentoServiceImpl implements IPagamentoService {
     private Map<String, IEstrategiaPagamento> estrategiasPagamentos;
     private List<IPagamentoObserver> observadores;
 
-    public PagamentoServiceImpl() {
-        this.pagamentoDAO = new PagamentoDAOImpl();
+    public PagamentoServiceImpl(IPagamentoDAO pagamentoDAO) {
+        this.pagamentoDAO = pagamentoDAO;
         this.observadores = new ArrayList<>();
         this.estrategiasPagamentos = new HashMap<>(Map.of(
                 "PIX", new PagamentoPixStrategy(),
