@@ -11,7 +11,7 @@ import br.ufes.presenter.PedidoPresenter;
  * @author Paulo Vitor
  */
 
-public class PedidoPresenterState {
+public abstract class PedidoPresenterState {
 
     protected PedidoPresenter presenter;
 

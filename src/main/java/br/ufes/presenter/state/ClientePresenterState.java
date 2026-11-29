@@ -10,7 +10,7 @@ import br.ufes.presenter.ClientePresenter;
  *
  * @author Paulo Vitor
  */
-public class ClientePresenterState {
+public abstract class ClientePresenterState {
     
     protected ClientePresenter presenter;
 
