@@ -1,6 +1,7 @@
 package br.ufes.presenter;
 
 import br.ufes.cliente.ClienteService;
+import br.ufes.entrega.EntregaService;
 import br.ufes.item.ItemService;
 import br.ufes.pedido.PedidoService;
 import br.ufes.view.TelaPrincipalView;
@@ -14,16 +15,19 @@ public class TelaPrincipalPresenter {
     private final ItemService itemService;
     private final ClienteService clienteService;
     private final PedidoService pedidoService;
+    private final EntregaService entregaService;
     private ItemPresenter itemPresenter;
     private ClientePresenter clientePresenter;
     private PedidoPresenter pedidoPresenter;
+    private EntregaPresenter entregaPresenter;
     
 
-    public TelaPrincipalPresenter(ItemService itemService, ClienteService clienteService, PedidoService pedidoService) {
+    public TelaPrincipalPresenter(ItemService itemService, ClienteService clienteService, PedidoService pedidoService, EntregaService entregaService) {
         this.view = new TelaPrincipalView();
         this.itemService = itemService;
         this.clienteService = clienteService;
         this.pedidoService = pedidoService;
+        this.entregaService = entregaService;
         configuraView();
     }
 
@@ -43,6 +47,11 @@ public class TelaPrincipalPresenter {
         view.getBtnPedidos().addActionListener(e -> {
             pedidoPresenter = new PedidoPresenter(pedidoService, clienteService, itemService);
             abrirTelaFilha(pedidoPresenter.getView());
+        });
+        
+        view.getBtnEntregas().addActionListener( e-> {
+            entregaPresenter = new EntregaPresenter(entregaService);
+            abrirTelaFilha(entregaPresenter.getView());
         });
 
         view.setLocationRelativeTo(null);
