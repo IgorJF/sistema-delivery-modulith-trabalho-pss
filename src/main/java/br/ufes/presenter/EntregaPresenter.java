@@ -80,7 +80,7 @@ public class EntregaPresenter {
         
         long id = Long.parseLong(view.getTblEntregas().getValueAt(linha, 0).toString());
         entregaService.concluir(id);
-        JOptionPane.showMessageDialog(view, "Entrega despachada com sucesso!");
+        JOptionPane.showMessageDialog(view, "Entrega concluída com sucesso!");
         atualizarTabela();
     }
     
