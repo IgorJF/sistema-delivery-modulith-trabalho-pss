@@ -58,23 +58,33 @@ public class PedidoView extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Pedido");
+        getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         lblTituloPeido.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         lblTituloPeido.setText("Gerenciamento de Pedidos");
+        getContentPane().add(lblTituloPeido, new org.netbeans.lib.awtextra.AbsoluteConstraints(275, 6, -1, 34));
 
         lblNome.setText("Cliente:");
+        getContentPane().add(lblNome, new org.netbeans.lib.awtextra.AbsoluteConstraints(12, 52, 80, -1));
 
         lblItens.setText("Item:");
+        getContentPane().add(lblItens, new org.netbeans.lib.awtextra.AbsoluteConstraints(12, 92, 80, -1));
 
         cmbCliente.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        getContentPane().add(cmbCliente, new org.netbeans.lib.awtextra.AbsoluteConstraints(98, 49, 677, -1));
 
         cmbItem.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        getContentPane().add(cmbItem, new org.netbeans.lib.awtextra.AbsoluteConstraints(98, 89, 677, -1));
+        getContentPane().add(txtQuantidadeItem, new org.netbeans.lib.awtextra.AbsoluteConstraints(252, 123, 130, -1));
 
         lblQuantidadeItem.setText("Quantidade:");
+        getContentPane().add(lblQuantidadeItem, new org.netbeans.lib.awtextra.AbsoluteConstraints(12, 126, 80, -1));
 
         btnAdicionar.setText("Adicionar");
+        getContentPane().add(btnAdicionar, new org.netbeans.lib.awtextra.AbsoluteConstraints(599, 123, -1, -1));
 
         btnRemover.setText("Remover");
+        getContentPane().add(btnRemover, new org.netbeans.lib.awtextra.AbsoluteConstraints(698, 123, -1, -1));
 
         tblPedidos.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -94,21 +104,31 @@ public class PedidoView extends javax.swing.JFrame {
         });
         jScrollPane1.setViewportView(tblPedidos);
 
+        getContentPane().add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 520, 763, 220));
+
         lblValorTotal.setText("Valor Total:");
+        getContentPane().add(lblValorTotal, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 400, -1, -1));
 
         txtValorTotal.setEditable(false);
+        getContentPane().add(txtValorTotal, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 400, 100, -1));
 
         lblFormaPagamento.setText("Forma de Pagamento:");
+        getContentPane().add(lblFormaPagamento, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 440, -1, -1));
 
         cmbFormaPagamento.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "PIX", "CARTAO", "DINHEIRO" }));
+        getContentPane().add(cmbFormaPagamento, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 430, 640, -1));
 
         btnCriar.setText("Criar Pedido");
+        getContentPane().add(btnCriar, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 750, -1, -1));
 
         btnRealizarPagamento.setText("Realizar Pagamento");
+        getContentPane().add(btnRealizarPagamento, new org.netbeans.lib.awtextra.AbsoluteConstraints(320, 750, -1, -1));
 
         btnCancelar.setText("Cancelar Pedido");
+        getContentPane().add(btnCancelar, new org.netbeans.lib.awtextra.AbsoluteConstraints(510, 750, -1, -1));
 
         btnLimpar.setText("Limpar");
+        getContentPane().add(btnLimpar, new org.netbeans.lib.awtextra.AbsoluteConstraints(700, 750, -1, -1));
 
         tblItens1.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -128,108 +148,11 @@ public class PedidoView extends javax.swing.JFrame {
         });
         jScrollPane2.setViewportView(tblItens1);
 
+        getContentPane().add(jScrollPane2, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 160, 769, 220));
+
         lblTituloTblPedidos.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         lblTituloTblPedidos.setText("Pedidos");
-
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(jScrollPane2))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(12, 12, 12)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jScrollPane1)
-                            .addGroup(layout.createSequentialGroup()
-                                .addComponent(lblNome, javax.swing.GroupLayout.PREFERRED_SIZE, 80, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(cmbCliente, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                            .addGroup(layout.createSequentialGroup()
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                    .addComponent(lblItens, javax.swing.GroupLayout.PREFERRED_SIZE, 80, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(lblQuantidadeItem, javax.swing.GroupLayout.PREFERRED_SIZE, 80, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                                        .addGap(0, 0, Short.MAX_VALUE)
-                                        .addComponent(txtQuantidadeItem, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addGap(217, 217, 217)
-                                        .addComponent(btnAdicionar)
-                                        .addGap(18, 18, 18)
-                                        .addComponent(btnRemover))
-                                    .addComponent(cmbItem, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
-                            .addGroup(layout.createSequentialGroup()
-                                .addComponent(lblFormaPagamento)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(cmbFormaPagamento, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                            .addGroup(layout.createSequentialGroup()
-                                .addComponent(lblValorTotal)
-                                .addGap(18, 18, 18)
-                                .addComponent(txtValorTotal, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(0, 0, Short.MAX_VALUE))
-                            .addGroup(layout.createSequentialGroup()
-                                .addComponent(btnCriar)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(btnRealizarPagamento)
-                                .addGap(58, 58, 58)
-                                .addComponent(btnCancelar)
-                                .addGap(68, 68, 68)
-                                .addComponent(btnLimpar)))))
-                .addContainerGap())
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(lblTituloPeido)
-                .addGap(201, 201, 201))
-            .addGroup(layout.createSequentialGroup()
-                .addGap(285, 285, 285)
-                .addComponent(lblTituloTblPedidos)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(lblTituloPeido, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(9, 9, 9)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(lblNome)
-                    .addComponent(cmbCliente, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(18, 18, 18)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(lblItens)
-                    .addComponent(cmbItem, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(txtQuantidadeItem, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lblQuantidadeItem)
-                    .addComponent(btnAdicionar)
-                    .addComponent(btnRemover))
-                .addGap(47, 47, 47)
-                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 220, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(txtValorTotal, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lblValorTotal))
-                .addGap(18, 18, 18)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(lblFormaPagamento)
-                    .addComponent(cmbFormaPagamento, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(29, 29, 29)
-                .addComponent(lblTituloTblPedidos)
-                .addGap(18, 18, 18)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 220, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btnCriar)
-                    .addComponent(btnRealizarPagamento)
-                    .addComponent(btnCancelar)
-                    .addComponent(btnLimpar))
-                .addContainerGap(14, Short.MAX_VALUE))
-        );
+        getContentPane().add(lblTituloTblPedidos, new org.netbeans.lib.awtextra.AbsoluteConstraints(330, 490, -1, -1));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -237,28 +160,7 @@ public class PedidoView extends javax.swing.JFrame {
     /**
      * @param args the command line arguments
      */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new PedidoView().setVisible(true));
-    }
-
+    
     public JButton getBtnAdicionar() {
         return btnAdicionar;
     }
