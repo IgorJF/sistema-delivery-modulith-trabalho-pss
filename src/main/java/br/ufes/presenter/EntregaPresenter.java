@@ -4,6 +4,7 @@ import br.ufes.entrega.EntregaDTO;
 import br.ufes.entrega.EntregaService;
 import br.ufes.view.EntregaView;
 import java.time.format.DateTimeFormatter;
+import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 
 /**
@@ -17,6 +18,30 @@ public class EntregaPresenter {
     public EntregaPresenter(EntregaService entregaService){
         this.entregaService = entregaService;
         this.view = new EntregaView();
+    }
+    
+    private void despachar(){
+        int linha = view.getTblEntregas().getSelectedRow();
+        if(linha == -1){
+            throw new RuntimeException("Selecione uma entrega na tabela");
+        }
+        
+        long id = Long.parseLong(view.getTblEntregas().getValueAt(linha, 0).toString());
+        entregaService.despachar(id);
+        JOptionPane.showMessageDialog(view, "Entrega despachada com sucesso!");
+        atualizarTabela();
+    }
+    
+    private void concluir(){
+        int linha = view.getTblEntregas().getSelectedRow();
+        if(linha == -1){
+            throw new RuntimeException("Selecione uma entrega na tabela");
+        }
+        
+        long id = Long.parseLong(view.getTblEntregas().getValueAt(linha, 0).toString());
+        entregaService.concluir(id);
+        JOptionPane.showMessageDialog(view, "Entrega despachada com sucesso!");
+        atualizarTabela();
     }
     
     public void atualizarTabela(){
@@ -46,7 +71,7 @@ public class EntregaPresenter {
             });
         }
     }
-    
+     
     public EntregaView getView(){
         return view;
     }
