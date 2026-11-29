@@ -3,14 +3,13 @@ package br.ufes.presenter;
 import br.ufes.entrega.EntregaDTO;
 import br.ufes.entrega.EntregaService;
 import br.ufes.view.EntregaView;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.time.format.DateTimeFormatter;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 
-/**
- *
- * @author ana-luiza
- */
+
 public class EntregaPresenter {
     private final EntregaView view;
     private final EntregaService entregaService;
@@ -18,8 +17,49 @@ public class EntregaPresenter {
     public EntregaPresenter(EntregaService entregaService){
         this.entregaService = entregaService;
         this.view = new EntregaView();
+        configuraView();
     }
     
+    private void configuraView(){
+        view.setVisible(false);
+        atualizarTabela();
+        
+        view.getBtnDespachar().addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e){
+                try{
+                    despachar();
+                } catch (Exception ex){
+                    JOptionPane.showMessageDialog(view, "Falha: " + ex.getMessage());
+                }
+            }
+        });
+        
+        view.getBtnConcluir().addActionListener(new ActionListener() {
+           @Override
+           public void actionPerformed(ActionEvent e){
+                try{
+                    concluir();
+                } catch (Exception ex){
+                    JOptionPane.showMessageDialog(view, "Falha: " + ex.getMessage());
+                }
+            }  
+        });
+        
+        view.getBtnFechar().addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e){
+                try{
+                    fechar();
+                } catch (Exception ex){
+                    JOptionPane.showMessageDialog(view, "Falha: " + ex.getMessage());
+                }
+            }
+        });
+        
+        view.setVisible(true);
+    }
+            
     private void despachar(){
         int linha = view.getTblEntregas().getSelectedRow();
         if(linha == -1){
@@ -71,7 +111,11 @@ public class EntregaPresenter {
             });
         }
     }
-     
+    
+    private void fechar(){
+        view.dispose();
+    }
+    
     public EntregaView getView(){
         return view;
     }
