@@ -1,10 +1,13 @@
-package br.ufes.item.internal;
+package br.ufes.item.internal.dao;
 
+import br.ufes.item.internal.model.Item;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Optional;
+import org.springframework.stereotype.Repository;
 
+@Repository
 public class ItemDAOImpl implements ItemDAO {
     private final List<Item> itens;
     private long proximoId;

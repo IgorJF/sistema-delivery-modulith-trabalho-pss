@@ -1,7 +1,10 @@
-package br.ufes.item.internal;
+package br.ufes.item.internal.service;
 
 import br.ufes.item.ItemDTO;
 import br.ufes.item.ItemService;
+import br.ufes.item.internal.dao.ItemDAO;
+import br.ufes.item.internal.dao.ItemDAOImpl;
+import br.ufes.item.internal.model.Item;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;

@@ -1,5 +1,6 @@
-package br.ufes.item.internal;
+package br.ufes.item.internal.dao;
 
+import br.ufes.item.internal.model.Item;
 import java.util.List;
 import java.util.Optional;
 

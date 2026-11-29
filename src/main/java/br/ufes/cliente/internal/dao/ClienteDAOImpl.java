@@ -3,7 +3,9 @@ package br.ufes.cliente.internal.dao;
 import br.ufes.cliente.internal.model.Cliente;
 
 import java.util.*;
+import org.springframework.stereotype.Repository;
 
+@Repository
 public class ClienteDAOImpl implements IClienteDAO {
 
     private final List<Cliente> clientes;

@@ -1,4 +1,4 @@
-package br.ufes.item.internal;
+package br.ufes.item.internal.model;
 
 public class Item {
     private long id;

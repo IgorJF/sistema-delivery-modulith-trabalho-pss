@@ -4,7 +4,9 @@ import br.ufes.pagamento.internal.model.Pagamento;
 
 import java.util.ArrayList;
 import java.util.List;
+import org.springframework.stereotype.Repository;
 
+@Repository
 public class PagamentoDAOImpl implements IPagamentoDAO {
     private List<Pagamento> pagamentos;
     private long proximoId;
